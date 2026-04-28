@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>תוכנית עסקית: גיוס - AI לגיוס משאבים לעמותות</title>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Heebo', sans-serif;
+            background: #f8f9fa;
+            color: #1a1a2e;
+            line-height: 1.7;
+            padding: 0;
+        }
+        .hero {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: white;
+            padding: 80px 40px;
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 16px;
+        }
+        .hero .subtitle {
+            font-size: 1.3rem;
+            opacity: 0.85;
+            max-width: 700px;
+            margin: 0 auto;
+            font-weight: 300;
+        }
+        .hero .version {
+            margin-top: 24px;
+            font-size: 0.9rem;
+            opacity: 0.6;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 24px;
+        }
+        section {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            margin-bottom: 32px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+        }
+        h2 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #0f3460;
+            margin-bottom: 24px;
+            padding-bottom: 12px;
+            border-bottom: 3px solid #e94560;
+        }
+        h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #16213e;
+            margin: 24px 0 12px;
+        }
+        h4 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #0f3460;
+            margin: 16px 0 8px;
+        }
+        p { margin-bottom: 12px; }
+        strong { color: #0f3460; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+            font-size: 0.9rem;
+        }
+        th {
+            background: #0f3460;
+            color: white;
+            padding: 10px 12px;
+            text-align: right;
+            font-weight: 500;
+        }
+        td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #eee;
+            vertical-align: top;
+        }
+        tr:hover td { background: #f8f9ff; }
+        ul, ol {
+            padding-right: 24px;
+            margin-bottom: 12px;
+        }
+        li { margin-bottom: 6px; }
+        .highlight-box {
+            background: #fff3cd;
+            border-right: 4px solid #ffc107;
+            padding: 16px 20px;
+            border-radius: 8px;
+            margin: 16px 0;
+        }
+        .danger-box {
+            background: #f8d7da;
+            border-right: 4px solid #dc3545;
+            padding: 16px 20px;
+            border-radius: 8px;
+            margin: 16px 0;
+        }
+        .success-box {
+            background: #d4edda;
+            border-right: 4px solid #28a745;
+            padding: 16px 20px;
+            border-radius: 8px;
+            margin: 16px 0;
+        }
+        .info-box {
+            background: #e8f4fd;
+            border-right: 4px solid #0f3460;
+            padding: 16px 20px;
+            border-radius: 8px;
+            margin: 16px 0;
+        }
+        .toc {
+            background: #f0f4ff;
+            border-radius: 12px;
+            padding: 32px;
+            margin-bottom: 32px;
+        }
+        .toc h3 { color: #0f3460; margin-bottom: 16px; }
+        .toc ol { padding-right: 24px; }
+        .toc li { margin-bottom: 8px; }
+        .toc a {
+            color: #0f3460;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .toc a:hover { text-decoration: underline; }
+        .badge {
+            display: inline-block;
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+        .badge-critical { background: #dc3545; color: white; }
+        .badge-high { background: #fd7e14; color: white; }
+        .badge-medium { background: #ffc107; color: #333; }
+        .badge-low { background: #28a745; color: white; }
+        .team-card {
+            background: #f8f9ff;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 12px 0;
+            border-right: 4px solid #e94560;
+        }
+        .team-card h4 { margin-top: 0; color: #e94560; }
+        .footer {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        @media (max-width: 768px) {
+            .hero { padding: 40px 20px; }
+            .hero h1 { font-size: 2rem; }
+            section { padding: 24px 16px; }
+            table { font-size: 0.8rem; }
+            th, td { padding: 8px; }
+        }
+        @media print {
+            .hero { padding: 40px; }
+            section { box-shadow: none; border: 1px solid #ddd; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="hero">
+    <h1>"גיוס" - AI לגיוס משאבים</h1>
+    <p class="subtitle">תוכנית עסקית: בוט AI בעברית שמלווה עמותות ישראליות מניתוח קולות קוראים ועד כתיבת הגשות מנצחות</p>
+    <p class="version">גרסה 2.0 | אפריל 2026 | נכתב עם נתונים אמיתיים</p>
+</div>
+
+<div class="container">
+
+<!-- תוכן עניינים -->
+<div class="toc">
+    <h3>תוכן עניינים</h3>
+    <ol>
+        <li><a href="#summary">תקציר מנהלים</a></li>
+        <li><a href="#problem">הבעיה - מה באמת כואב?</a></li>
+        <li><a href="#market">גודל השוק</a></li>
+        <li><a href="#competitors">ניתוח מתחרים</a></li>
+        <li><a href="#pricing">מודל הכנסה ותמחור</a></li>
+        <li><a href="#unit-economics">Unit Economics</a></li>
+        <li><a href="#financials">תחזית פיננסית</a></li>
+        <li><a href="#risks">סיכונים</a></li>
+        <li><a href="#mvp">מה יש היום ומה צריך לבנות</a></li>
+        <li><a href="#team">הצוות</a></li>
+        <li><a href="#gtm">אסטרטגיית כניסה לשוק</a></li>
+        <li><a href="#swot">SWOT</a></li>
+        <li><a href="#deep-competitors">ניתוח מתחרים מעמיק</a></li>
+        <li><a href="#defensibility">הגנתיות</a></li>
+        <li><a href="#conclusion">סיכום</a></li>
+    </ol>
+</div>
+
+<!-- 1. תקציר מנהלים -->
+<section id="summary">
+    <h2>1. תקציר מנהלים</h2>
+    <p><strong>המוצר:</strong> בוט AI בעברית שמלווה עמותות ישראליות בגיוס משאבים - מניתוח קולות קוראים, דרך כתיבת הגשות, ועד בניית אסטרטגיית גיוס.</p>
+    <p><strong>הבעיה:</strong> עמותות קטנות-בינוניות בישראל (תקציב עד 10M שקל) לא יכולות לשכור יועץ גיוס משאבים (8,000-20,000 שקל/חודש). הן מגישות לבד, ורוב ההגשות נפסלות. ChatGPT לא מכיר קרנות ישראליות, לא יודע מה זה ניהול תקין, ולא כותב בעברית ברמה מקצועית.</p>
+    <p><strong>הפתרון:</strong> מומחה AI ייעודי לגיוס משאבים בישראל. מכיר 30+ קרנות, יודע את הפורמט הישראלי, סורק קולות קוראים מלינקים, וכותב הגשות חדות.</p>
+    <p><strong>מודל הכנסה:</strong> מנוי חודשי (SaaS). 3 מסלולים: 99 / 249 / 499 שקל.</p>
+</section>
+
+<!-- 2. הבעיה -->
+<section id="problem">
+    <h2>2. הבעיה - מה באמת כואב?</h2>
+
+    <h3>נתונים אמיתיים מהשטח</h3>
+    <ul>
+        <li><strong>87% מהקרנות</strong> מדווחות על עלייה בביקוש למענקים (Instrumentl Federal Funding Report, 2026)</li>
+        <li><strong>68% מהעמותות</strong> מדווחות על קושי ברכישת תורמים חדשים (Nonprofit Fundraising Trends 2026)</li>
+        <li><strong>שני שלישים</strong> מהעמותות מגישות יותר בקשות כדי לכסות פערי מימון</li>
+        <li><strong>82%</strong> מחפשות עוד מענקים פרטיים וקונצרניים</li>
+    </ul>
+
+    <h3>6 כאבים מרכזיים</h3>
+
+    <h4>1. לא יודעות איפה הכסף (Discovery)</h4>
+    <p>אין אינדקס קרנות ישראלי חכם. קולות קוראים מפוזרים באתרי ממשלה, רשתות חברתיות, אתרי קרנות, ורשימות תפוצה. עמותות מבזבזות עשרות שעות על חיפוש ידני.</p>
+
+    <h4>2. אין מעקב (Tracking)</h4>
+    <p>גם כשעמותה מזהה קול קורא רלוונטי, אין מערכת מעקב. דדליינים מתפספסים, מסמכים נשכחים. רכזת גיוס מנהלת הכל באקסל או בראש.</p>
+
+    <h4>3. לא יודעות מה להגיש לכל קרן (Fit)</h4>
+    <p>כל קרן רוצה משהו אחר. עמותה מבזבזת 20-40 שעות על הגשה שנפסלת בסינון הראשון. <strong>אין מקום שמסביר "מה הקרן הזו באמת רוצה".</strong></p>
+
+    <h4>4. לא יודעות איך לכתוב הגשה שעוברת (Quality)</h4>
+    <p>הגשות גנריות, בלי נתונים, בלי תיאוריית שינוי. 10-30% שיעור הצלחה גלובלי, בישראל כנראה פחות.</p>
+
+    <h4>5. אין תקציב ליועץ (Access)</h4>
+    <p>יועץ: 8,000-20,000 שקל/חודש. פרילנסר להגשה בודדת: 3,000-8,000 שקל. 60-70% מהעמותות לא יכולות להרשות לעצמן שירות אנושי.</p>
+
+    <h4>6. תלות במקור מימון יחיד (Diversification)</h4>
+    <p>60% מהעמותות תלויות במקור מימון אחד. כשהמקור נעלם, העמותה קורסת.</p>
+
+    <div class="info-box">
+        <strong>"אבל יש ChatGPT"</strong><br>
+        ChatGPT לא יודע שקרן רש"י דורשת 3+ שנות פעילות, שאשלים מקבלת רק עמותות עם ניהול תקין, שתקורה מעל 15% פוסלת אוטומטית. "גיוס" יודע מה לשאול בעצמו.
+    </div>
+</section>
+
+<!-- 3. גודל השוק -->
+<section id="market">
+    <h2>3. גודל השוק</h2>
+
+    <table>
+        <tr><th>נתון</th><th>מספר</th><th>מקור</th></tr>
+        <tr><td>עמותות + חל"צ רשומות</td><td>~38,500</td><td>שנתון העמותות 2020</td></tr>
+        <tr><td>עמותות פעילות בפועל</td><td>~20,000</td><td>גיידסטאר</td></tr>
+        <tr><td>מועסקים במגזר השלישי</td><td>477,000 (13.7%)</td><td>מרכז טאוב</td></tr>
+        <tr><td>היקף תרומות שנתי</td><td>~10 מיליארד שקל</td><td>Globes, Calcalist</td></tr>
+        <tr><td>מענקים ממשלתיים</td><td>~4 מיליארד שקל/שנה</td><td>משביעם</td></tr>
+        <tr><td>יועץ גיוס - ריטיינר</td><td>1,000-30,000 שקל/חודש</td><td>Experts Finance</td></tr>
+        <tr><td>שיעור הצלחה בהגשות</td><td>10-30%</td><td>Instrumentl</td></tr>
+    </table>
+
+    <h3>TAM / SAM / SOM</h3>
+    <table>
+        <tr><th>שוק</th><th>גודל</th><th>הסבר</th></tr>
+        <tr><td><strong>TAM</strong></td><td>48M שקל/שנה</td><td>~20,000 עמותות x 200 שקל/חודש</td></tr>
+        <tr><td><strong>SAM</strong></td><td>20M שקל/שנה</td><td>7,000-10,000 עמותות בלי יועץ</td></tr>
+        <tr><td><strong>SOM</strong> (3 שנים)</td><td>1.5-3M שקל/שנה</td><td>500-1,000 עמותות משלמות</td></tr>
+    </table>
+
+    <div class="highlight-box">
+        <strong>כנות:</strong> השוק הישראלי קטן (20,000 פעילות). היתרון: אין מתחרה ישיר, Gross Margin 94%, גם 200 לקוחות זה רווחי. אופציית הרחבה: ערבית + אנגלית בשנה 2-3.
+    </div>
+</section>
+
+<!-- 4. מתחרים -->
+<section id="competitors">
+    <h2>4. ניתוח מתחרים</h2>
+
+    <h3>מתחרים גלובליים</h3>
+    <table>
+        <tr><th>מתחרה</th><th>קהל יעד</th><th>שפה</th><th>מה עושה</th><th>מחיר</th><th>ייחודיות</th></tr>
+        <tr><td><strong>Instrumentl</strong></td><td>עמותות בינוניות-גדולות, אוניברסיטאות, רשויות בארה"ב</td><td>אנגלית</td><td>מאגר 450K קרנות + AI matching + Pipeline</td><td>$299-999/חודש</td><td>הגדולה בעולם. 5,500+ לקוחות, $185M שווי, G2 4.9/5</td></tr>
+        <tr><td><strong>Granted AI</strong></td><td>עמותות + חוקרים ב-15+ מדינות</td><td>אנגלית</td><td>כתיבת הגשות AI, 85K grants DB, סימולציית 6 סוקרים</td><td>$29-89/חודש</td><td>סימולציית ועדת שיפוט. הבטחת החזר 12 חודש</td></tr>
+        <tr><td><strong>Grantable</strong></td><td>עמותות קטנות-בינוניות בארה"ב</td><td>אנגלית</td><td>כתיבת הגשות AI, נתוני 990, שיתוף צוות</td><td>Free-$199/חודש</td><td>AI שזוכר את העמותה</td></tr>
+        <tr><td><strong>Submittable</strong></td><td>קרנות + עמותות גדולות (צד הנותן)</td><td>אנגלית</td><td>ניהול הגשות מקצה לקצה</td><td>Custom (Enterprise)</td><td>צד הקרן. 11,000+ ארגונים</td></tr>
+        <tr><td><strong>Grant Assistant</strong></td><td>עמותות גדולות בארה"ב</td><td>אנגלית</td><td>כתיבת הגשות מאומנת על 7,000 הגשות מנצחות</td><td>Custom</td><td>מאומן על הגשות שזכו</td></tr>
+        <tr><td><strong>Grantboost</strong></td><td>עמותות קטנות בארה"ב</td><td>אנגלית</td><td>AI drafting מתבניות</td><td>$20-30/חודש</td><td>מחיר נמוך מאוד</td></tr>
+        <tr><td><strong>FundRobin</strong></td><td>עמותות בבריטניה</td><td>אנגלית</td><td>Smart Proposal + discovery UK</td><td>$29/חודש</td><td>מיקוד בריטי</td></tr>
+    </table>
+
+    <h3>מתחרים ישראליים - טכנולוגיה / SaaS</h3>
+    <table>
+        <tr><th>מתחרה</th><th>קהל יעד</th><th>שפה</th><th>מה עושה</th><th>מחיר</th><th>ייחודיות</th></tr>
+        <tr><td><strong>Atlas Grants</strong></td><td>עמותות + קרנות + רשויות בישראל</td><td>עברית + אנגלית</td><td>מאגר קרנות + AI matching + "סוכן חכם" כל 24 שעות</td><td>Free / ~1,100-1,520 שקל/חודש</td><td>מאגר קרנות ישראלי הגדול ביותר. 8 שנים ותק</td></tr>
+        <tr><td><strong>Vee</strong></td><td>עמותות בארה"ב</td><td>אנגלית</td><td>AI discovery + כתיבה + רשתות חברתיות</td><td>חינם / $349-835/חודש</td><td>$7M מימון. יוזם ישראלי, מיאמי</td></tr>
+        <tr><td><strong>IsraelGives</strong></td><td>עמותות + תורמים בישראל</td><td>עברית + אנגלית</td><td>Crowdfunding + CRM + דפי תרומה</td><td>חינם (עמלות)</td><td>4,000-5,000 ארגונים. מ-2009</td></tr>
+        <tr><td><strong>PEACH</strong></td><td>עמותות עם מערך גיוס</td><td>עברית</td><td>CRM גיוס + AI תזמון פניות</td><td>מנוי</td><td>AI לתזמון - מתי לפנות לתורם</td></tr>
+        <tr><td><strong>ZOOOZ</strong></td><td>רכזי גיוס, אנשי אחמ"ש</td><td>עברית</td><td>מאגר מידע פילנתרופי עסקי</td><td>מנוי</td><td>מאגר פילנתרופי עסקי יחיד. 780M שקל נתונים</td></tr>
+    </table>
+
+    <h3>מתחרים ישראליים - שירותים אנושיים</h3>
+    <table>
+        <tr><th>מתחרה</th><th>קהל יעד</th><th>שפה</th><th>מה עושה</th><th>מחיר</th><th>ייחודיות</th></tr>
+        <tr><td><strong>יעדים</strong></td><td>עמותות בינוניות-גדולות</td><td>עברית</td><td>ייעוץ אסטרטגי + כתיבת הגשות</td><td>5,000-15,000 שקל/חודש</td><td>20+ שנים ותק. צוות גדול</td></tr>
+        <tr><td><strong>משביעם</strong></td><td>מענקים ממשלתיים</td><td>עברית</td><td>ייצוג מול משרדי ממשלה</td><td>success fee</td><td>מודל success-based. מ-2004</td></tr>
+        <tr><td><strong>MGC</strong></td><td>עמותות עם פוטנציאל בינלאומי</td><td>עברית + אנגלית</td><td>כתיבה + מחקר קרנות בינלאומיות</td><td>success fee</td><td>ROI מדווח 1,119%-4,104%</td></tr>
+        <tr><td><strong>תמיר יועצים</strong></td><td>מיקוד ממשלתי</td><td>עברית</td><td>9 ערוצי גיוס</td><td>לא פומבי</td><td>9 ערוצים! ניוזלטר שבועי</td></tr>
+        <tr><td><strong>פילנתרום</strong></td><td>מגייסות מתורמים אמריקאיים</td><td>עברית + אנגלית</td><td>מיפוי תורמים + כתיבה + גיוס עובדים</td><td>5,000-10,000 שקל/חודש</td><td>מיקוד אמריקאי</td></tr>
+        <tr><td><strong>מיליונים</strong></td><td>עמותות בכל הגדלים</td><td>עברית</td><td>7 מוקדי טלמרקטינג, רכישת תורמים</td><td>3 מודלים</td><td>הגדולה בישראל. 50+ עובדים, 100M שקל/שנה</td></tr>
+    </table>
+
+    <h3>מפת פערים - איפה אנחנו נכנסים?</h3>
+    <div class="success-box">
+        <strong>הפער שלנו:</strong> אף כלי ישראלי לא כותב הגשות בעברית באמצעות AI. Atlas מוצא קרנות אבל לא כותב. Vee כותבת אבל באנגלית. אנחנו עושים <strong>איתור + התאמה + כתיבה</strong> בעברית, ב-x3-x8 פחות מהמחיר.
+    </div>
+</section>
+
+<!-- 5. תמחור -->
+<section id="pricing">
+    <h2>5. מודל הכנסה ותמחור</h2>
+
+    <table>
+        <tr><th>מסלול</th><th>מחיר</th><th>למי</th><th>מה כולל</th></tr>
+        <tr><td><strong>סטרטר</strong></td><td>99 שקל/חודש</td><td>עמותה קטנה</td><td>15 שיחות AI/חודש, ניתוח קול קורא, טיפים</td></tr>
+        <tr><td><strong>פרו</strong></td><td>249 שקל/חודש</td><td>עמותה פעילה</td><td>ללא הגבלה, כתיבת הגשות, מאגר מסמכים, סריקת לינקים</td></tr>
+        <tr><td><strong>מומחה</strong></td><td>499 שקל/חודש</td><td>עמותה גדולה / יועץ</td><td>הכל + Pipeline, תבניות קרנות, סימולציית ועדה</td></tr>
+    </table>
+
+    <h3>Gross Margin</h3>
+    <table>
+        <tr><th>מסלול</th><th>הכנסה</th><th>עלות API</th><th>עלות תשתית</th><th>Gross Margin</th></tr>
+        <tr><td>סטרטר (99 שקל)</td><td>99</td><td>~4 שקל</td><td>~2 שקל</td><td><strong>94%</strong></td></tr>
+        <tr><td>פרו (249 שקל)</td><td>249</td><td>~13 שקל</td><td>~3 שקל</td><td><strong>94%</strong></td></tr>
+        <tr><td>מומחה (499 שקל)</td><td>499</td><td>~27 שקל</td><td>~5 שקל</td><td><strong>94%</strong></td></tr>
+    </table>
+</section>
+
+<!-- 6. Unit Economics -->
+<section id="unit-economics">
+    <h2>6. Unit Economics</h2>
+
+    <table>
+        <tr><th>מדד</th><th>ערך</th><th>הסבר</th></tr>
+        <tr><td>ARPU</td><td>~200 שקל/חודש</td><td>50% סטרטר, 35% פרו, 15% מומחה</td></tr>
+        <tr><td>עלות API למשתמש</td><td>5-15 שקל/חודש</td><td>Claude Sonnet 4.6 עם Caching</td></tr>
+        <tr><td>Gross Margin</td><td>~93%</td><td>הכנסה מינוס API + תשתית</td></tr>
+    </table>
+
+    <h3>LTV/CAC (הנחות)</h3>
+    <table>
+        <tr><th>מדד</th><th>אופטימי</th><th>שמרני</th></tr>
+        <tr><td>CAC</td><td>150 שקל</td><td>500 שקל</td></tr>
+        <tr><td>Churn חודשי</td><td>5%</td><td>10%</td></tr>
+        <tr><td>אורך חיי לקוח</td><td>20 חודשים</td><td>10 חודשים</td></tr>
+        <tr><td>LTV</td><td>4,000 שקל</td><td>2,000 שקל</td></tr>
+        <tr><td><strong>LTV/CAC</strong></td><td><strong>8-27x</strong></td><td><strong>4-13x</strong></td></tr>
+    </table>
+    <div class="success-box">כלל אצבע SaaS: LTV/CAC צריך להיות > 3x. אנחנו שם גם בתרחיש שמרני.</div>
+</section>
+
+<!-- 7. תחזית פיננסית -->
+<section id="financials">
+    <h2>7. תחזית פיננסית - 3 תרחישים</h2>
+
+    <h3>תרחיש שמרני</h3>
+    <table>
+        <tr><th>תקופה</th><th>משתמשים משלמים</th><th>MRR</th><th>הוצאות</th><th>רווח/הפסד</th></tr>
+        <tr><td>חודש 3</td><td>10</td><td>2,000</td><td>20,000</td><td>-18,000</td></tr>
+        <tr><td>חודש 6</td><td>30</td><td>6,000</td><td>22,000</td><td>-16,000</td></tr>
+        <tr><td>חודש 12</td><td>80</td><td>16,000</td><td>25,000</td><td>-9,000</td></tr>
+        <tr><td>חודש 18</td><td>150</td><td>30,000</td><td>28,000</td><td><strong>+2,000</strong></td></tr>
+        <tr><td>חודש 24</td><td>250</td><td>50,000</td><td>32,000</td><td><strong>+18,000</strong></td></tr>
+    </table>
+    <p><strong>נקודת איזון: חודש 16-18 (~130 משתמשים)</strong></p>
+
+    <h3>תרחיש בסיס</h3>
+    <table>
+        <tr><th>תקופה</th><th>משתמשים</th><th>MRR</th><th>רווח/הפסד</th></tr>
+        <tr><td>חודש 6</td><td>50</td><td>10,000</td><td>-12,000</td></tr>
+        <tr><td>חודש 12</td><td>200</td><td>40,000</td><td><strong>+15,000</strong></td></tr>
+        <tr><td>חודש 18</td><td>400</td><td>80,000</td><td><strong>+50,000</strong></td></tr>
+        <tr><td>חודש 24</td><td>700</td><td>140,000</td><td><strong>+105,000</strong></td></tr>
+    </table>
+    <p><strong>הכנסה שנה 2: ~1.2M שקל</strong></p>
+
+    <h3>תרחיש אופטימי</h3>
+    <table>
+        <tr><th>תקופה</th><th>משתמשים</th><th>MRR</th><th>רווח/הפסד</th></tr>
+        <tr><td>חודש 6</td><td>100</td><td>20,000</td><td>-2,000</td></tr>
+        <tr><td>חודש 12</td><td>400</td><td>80,000</td><td><strong>+50,000</strong></td></tr>
+        <tr><td>חודש 24</td><td>1,500</td><td>300,000</td><td><strong>+250,000</strong></td></tr>
+    </table>
+    <p><strong>הכנסה שנה 2: ~3M שקל</strong></p>
+</section>
+
+<!-- 8. סיכונים -->
+<section id="risks">
+    <h2>8. סיכונים</h2>
+
+    <div class="danger-box">
+        <strong>סיכון 1: "עמותות לא ישלמו על AI"</strong><br>
+        ריאלי? כן. עמותות רגילות לקבל דברים בחינם.<br>
+        <em>מיטיגציה:</em> Free tier מוגבל. מי שמקבל ערך - ישלם.
+    </div>
+
+    <div class="highlight-box">
+        <strong>סיכון 2: "ChatGPT 6.0 יהיה מספיק טוב"</strong><br>
+        ריאלי? בינוני. GPT ישתפר בעברית, אבל לא יכיר קרנות ישראליות.<br>
+        <em>מיטיגציה:</em> הערך שלנו הוא Domain Knowledge, לא רק AI.
+    </div>
+
+    <div class="highlight-box">
+        <strong>סיכון 3: "השוק קטן מדי"</strong><br>
+        ריאלי? כן. ~12,500 עמותות זה לא מיליונים.<br>
+        <em>מיטיגציה:</em> Gross Margin 94% = רווחי עם 200 לקוחות. הרחבה לערבית/אנגלית.
+    </div>
+
+    <div class="info-box">
+        <strong>סיכון 4: תלות ב-Anthropic API</strong><br>
+        המוצר Model-agnostic. אפשר לעבור ל-GPT/Gemini/Haiku תוך שבוע.
+    </div>
+</section>
+
+<!-- 9. MVP + Roadmap -->
+<section id="mvp">
+    <h2>9. מה יש היום ומה צריך לבנות</h2>
+
+    <h3>עובד היום (MVP)</h3>
+    <ul>
+        <li>צ'אט AI מומחה גיוס משאבים בעברית</li>
+        <li>ניתוח קולות קוראים (טקסט או לינק)</li>
+        <li>כתיבת טיוטות הגשה</li>
+        <li>העלאת מסמכי עמותה (PDF, טקסט)</li>
+        <li>סריקת לינקים (קורא URL ומנתח)</li>
+        <li>ידע מובנה על 30+ קרנות ישראליות</li>
+        <li>Supabase backend</li>
+    </ul>
+
+    <h3>מה חסר ל-Product Market Fit</h3>
+    <table>
+        <tr><th>פיצ'ר</th><th>למה קריטי</th><th>מאמץ</th></tr>
+        <tr><td>מאגר קרנות חיפושי</td><td>כאב #1: "איפה הכסף?"</td><td>2-3 שבועות</td></tr>
+        <tr><td>התראות קולות קוראים</td><td>Retention: סיבה לחזור כל שבוע</td><td>1-2 שבועות</td></tr>
+        <tr><td>תבניות הגשה לפי קרן</td><td>"תמלאי שדות ואני אכתוב"</td><td>2-3 שבועות</td></tr>
+        <tr><td>ייצוא ל-Word/PDF</td><td>"איך אני שולחת לקרן?"</td><td>1 שבוע</td></tr>
+        <tr><td>דשבורד + Pipeline</td><td>ניהול הגשות, דדליינים</td><td>3-4 שבועות</td></tr>
+    </table>
+
+    <h3>Roadmap - שנה 1 (2026-2027)</h3>
+    <table>
+        <tr><th>שלב</th><th>תקופה</th><th>מה בונים</th><th>מטרה</th></tr>
+        <tr><td><strong>Alpha</strong></td><td>חודשים 1-3</td><td>MVP + Beta חינם ל-20 עמותות</td><td>אימות ומשוב</td></tr>
+        <tr><td><strong>Beta</strong></td><td>חודשים 4-6</td><td>מאגר קרנות + תבניות + ייצוא</td><td>50 לקוחות משלמים</td></tr>
+        <tr><td><strong>v1.0</strong></td><td>חודשים 7-9</td><td>Pipeline + דדליינים + התראות</td><td>100+ לקוחות</td></tr>
+        <tr><td><strong>v1.5</strong></td><td>חודשים 10-12</td><td>סימולציית ועדה + זיכרון עמותה</td><td>200+ לקוחות. Break-even</td></tr>
+    </table>
+
+    <h3>Roadmap - שנה 2 (2027-2028)</h3>
+    <table>
+        <tr><th>רבעון</th><th>מה בונים</th><th>מטרה</th></tr>
+        <tr><td>Q1</td><td>Multi-user + הרשאות + API</td><td>יועצי גיוס כקהל יעד</td></tr>
+        <tr><td>Q2</td><td>אינטגרציות: Drive, Monday, CRM</td><td>שילוב ב-workflow קיים</td></tr>
+        <tr><td>Q3</td><td>מאגר קרנות בינלאומי + אנגלית</td><td>EU, USAID, UN grants</td></tr>
+        <tr><td>Q4</td><td>קורסים דיגיטליים + marketplace</td><td>הכנסה נוספת</td></tr>
+    </table>
+
+    <h3>Roadmap - שנה 3 (2028-2029)</h3>
+    <table>
+        <tr><th>כיוון</th><th>מה עושים</th><th>פוטנציאל</th></tr>
+        <tr><td>ערבית</td><td>ממשק + מאגר ערבי</td><td>~7,000 עמותות ערביות + שוק מזה"ת</td></tr>
+        <tr><td>White Label</td><td>מותאם לארגוני גג</td><td>B2B: 50-200 עמותות בבת אחת</td></tr>
+        <tr><td>צד הקרן</td><td>ניהול הגשות + דירוג AI</td><td>שוק Enterprise חדש</td></tr>
+        <tr><td>Data & Insights</td><td>דוחות מגמות, נתוני קרנות</td><td>מכירת נתונים</td></tr>
+    </table>
+
+    <h3>חזון לטווח ארוך (שנה 4+)</h3>
+    <div class="info-box">
+        "גיוס" הופך לפלטפורמה שלמה: מאגר הקרנות הישראלי הגדול ביותר, רשת עמותות עם network effects, AI שמשתפר מכל הגשה, הרחבה גיאוגרפית, ואפשרות exit.
+    </div>
+</section>
+
+<!-- 10. הצוות -->
+<section id="team">
+    <h2>10. הצוות</h2>
+
+    <div class="team-card">
+        <h4>נאווה גייזנברג - מומחית גיוס משאבים</h4>
+        <p>מייסדת "ערך לדרך" (בשיתוף בנק הפועלים), מנכ"לית קרן ברלוביץ', מרצה בכנסים מרכזיים.</p>
+        <p><strong>תפקיד:</strong> ראש תוכן מקצועי + שיווק ומכירות. גישה למאות מנכ"לי עמותות.</p>
+    </div>
+
+    <div class="team-card">
+        <h4>לירון גולן - מנכ"לית הופה, מפתחת המערכת</h4>
+        <p>7+ שנים בחינוך, MA ניהול מערכות חינוך, מומחית שיווק דיגיטלי. בנתה מערכת AI שלמה מאפס.</p>
+        <p><strong>תפקיד:</strong> פיתוח מוצר, טכנולוגיה, UX.</p>
+    </div>
+
+    <div class="team-card">
+        <h4>מיטל פלג - מנהלת בית ספר</h4>
+        <p>ניסיון בניהול מוסד חינוכי, מכירה את הצרכים מבפנים.</p>
+        <p><strong>תפקיד:</strong> ייעוץ חינוכי + בדיקת התאמה לעמותות חינוך.</p>
+    </div>
+
+    <h3>למה הצוות הזה = יתרון תחרותי?</h3>
+    <table>
+        <tr><th>יתרון</th><th>הסבר</th></tr>
+        <tr><td>ידע פנימי</td><td>נאווה יושבת בוועדות שיפוט. היא יודעת מה קרנות מחפשות מהצד של הקרן</td></tr>
+        <tr><td>רשת קשרים</td><td>"ערך לדרך" = גישה ישירה למאות עמותות</td></tr>
+        <tr><td>שיווק אורגני</td><td>נאווה בכנסים, הרצאות, קהילות מקצועיות - בלי תקציב</td></tr>
+        <tr><td>אמינות</td><td>חותמת נאווה גייזנברג = אמינות מיידית בשוק</td></tr>
+        <tr><td>טכנולוגיה</td><td>לירון כבר בנתה מערכת AI עובדת (הופה)</td></tr>
+    </table>
+</section>
+
+<!-- 11. GTM -->
+<section id="gtm">
+    <h2>11. אסטרטגיית כניסה לשוק (GTM)</h2>
+
+    <table>
+        <tr><th>#</th><th>ערוץ</th><th>עלות</th><th>הסבר</th></tr>
+        <tr><td>1</td><td>קבוצות פייסבוק</td><td>חינם</td><td>~15 קבוצות גיוס משאבים + תוכן ערכי + לינק Beta</td></tr>
+        <tr><td>2</td><td>SEO</td><td>חינם</td><td>בלוג 2 כתבות/שבוע. "גיוס משאבים לעמותות"</td></tr>
+        <tr><td>3</td><td>הופה כמנוף</td><td>חינם</td><td>קישור מאתר הופה. ערך הדדי</td></tr>
+        <tr><td>4</td><td>וובינרים</td><td>חינם</td><td>"איך לכתוב הגשה שעוברת" - חודשי</td></tr>
+        <tr><td>5</td><td>Referral</td><td>זול</td><td>"הפנו עמותה - חודש חינם"</td></tr>
+        <tr><td>6</td><td>Google Ads</td><td>בתשלום</td><td>CAC צפוי: 200-500 שקל</td></tr>
+    </table>
+</section>
+
+<!-- 12. SWOT -->
+<section id="swot">
+    <h2>12. SWOT - כנה, בלי יופי</h2>
+
+    <h3>S - חוזקות</h3>
+    <table>
+        <tr><th>חוזקה</th><th>הסבר</th></tr>
+        <tr><td>AI כתיבת הגשות בעברית</td><td>אף מתחרה ישראלי לא עושה את זה</td></tr>
+        <tr><td>מחיר נגיש</td><td>99-499 שקל. Atlas = 1,100-1,520. יועץ = 5,000-15,000</td></tr>
+        <tr><td>Gross Margin 94%</td><td>רווחי גם עם 200 לקוחות</td></tr>
+        <tr><td>צוות עם domain expertise</td><td>נאווה (מנכ"לית קרן), לירון (מנכ"לית עמותה + מפתחת)</td></tr>
+        <tr><td>ערוץ הפצה מוכן</td><td>"ערך לדרך" + רשת הופה</td></tr>
+        <tr><td>MVP עובד</td><td>מוצר אמיתי, לא PowerPoint</td></tr>
+    </table>
+
+    <h3>W - חולשות</h3>
+    <table>
+        <tr><th>חולשה</th><th>חומרה</th><th>הסבר</th></tr>
+        <tr><td>אין מאגר קרנות</td><td><span class="badge badge-critical">קריטי</span></td><td>Atlas יש "אלפי מקורות". לנו אין DB חיפושי</td></tr>
+        <tr><td>אין Pipeline/דשבורד</td><td><span class="badge badge-high">גבוה</span></td><td>עמותה שמגישה 5 מענקים צריכה מעקב</td></tr>
+        <tr><td>אין ייצוא Word/PDF</td><td><span class="badge badge-high">גבוה</span></td><td>צריך copy-paste ידני</td></tr>
+        <tr><td>אין Track Record</td><td><span class="badge badge-high">גבוה</span></td><td>0 לקוחות, 0 הגשות מנצחות</td></tr>
+        <tr><td>צוות קטן</td><td><span class="badge badge-medium">בינוני</span></td><td>לירון = מפתחת + מנכ"לית הופה</td></tr>
+        <tr><td>תלות API יחיד</td><td><span class="badge badge-medium">בינוני</span></td><td>Anthropic. צריך model-agnostic</td></tr>
+    </table>
+
+    <h3>O - הזדמנויות</h3>
+    <table>
+        <tr><th>הזדמנות</th><th>פוטנציאל</th></tr>
+        <tr><td>שוק ללא מתחרה ישיר</td><td>חלון הזדמנויות פתוח</td></tr>
+        <tr><td>92% מהעמותות אימצו AI, רק 7% רואות אימפקט</td><td>יש ביקוש, אין פתרון טוב</td></tr>
+        <tr><td>$1.4B תרומות אחרי 7.10</td><td>יותר עמותות, יותר צורך בגיוס</td></tr>
+        <tr><td>הרחבה: ערבית, אנגלית, EU</td><td>הטכנולוגיה scalable</td></tr>
+        <tr><td>יועצי גיוס כקהל יעד</td><td>הם הופכים למפיצים</td></tr>
+    </table>
+
+    <h3>T - איומים</h3>
+    <table>
+        <tr><th>איום</th><th>חומרה</th><th>הסבר</th></tr>
+        <tr><td>Atlas מוסיף AI כתיבה</td><td><span class="badge badge-critical">קריטי</span></td><td>יש להם מאגר. אם יוסיפו כתיבה - מסוכן</td></tr>
+        <tr><td>ChatGPT/Claude משתפרים בעברית</td><td><span class="badge badge-high">גבוה</span></td><td>חייבים domain knowledge, לא רק AI</td></tr>
+        <tr><td>עמותות לא ישלמו</td><td><span class="badge badge-high">גבוה</span></td><td>99 שקל = 0.4% מתקציב עמותה קטנה. צריך ROI</td></tr>
+        <tr><td>שוק קטן</td><td><span class="badge badge-medium">בינוני</span></td><td>11,000 עמותות עם ניהול תקין. מספיק לרווחיות, לא לצמיחה מטורפת</td></tr>
+    </table>
+</section>
+
+<!-- 13. ניתוח מתחרים מעמיק -->
+<section id="deep-competitors">
+    <h2>13. ניתוח מתחרים מעמיק</h2>
+
+    <h3>Atlas Grants - המתחרה המרכזי</h3>
+    <p>נוסדה 2013, מוצר מ-2018. באר שבע. 20-40 עובדים.</p>
+    <table>
+        <tr><th>מה הם עושים טוב</th><th>מה אנחנו עושים טוב יותר</th></tr>
+        <tr><td>מאגר קרנות עם אלפי מקורות</td><td>AI שכותב הגשות (הם לא כותבים)</td></tr>
+        <tr><td>AI matching + ציון התאמה</td><td>קריאת לינקים ישירה</td></tr>
+        <tr><td>Pipeline + דדליינים</td><td>מחיר: 99-499 vs. 1,100-1,520 שלהם</td></tr>
+        <tr><td>4 מוצרים + 8 שנים ותק</td><td>נאווה = אמינות + רשת</td></tr>
+    </table>
+
+    <h3>Instrumentl - המוביל הגלובלי (להשוואה)</h3>
+    <p>5,500+ לקוחות, $185M שווי, 107 עובדים. <strong>רווחית.</strong></p>
+    <table>
+        <tr><th>מסלול</th><th>חודשי</th><th>שנתי (לחודש)</th></tr>
+        <tr><td>Discover</td><td>$349</td><td>$299</td></tr>
+        <tr><td>Pre-Award</td><td>$579</td><td>$499</td></tr>
+        <tr><td>Full Lifecycle</td><td>$1,159</td><td>$999</td></tr>
+    </table>
+    <p>לקוחות מרוויחים <strong>$1.1M יותר/שנה</strong> בממוצע. 75% הפחתה בזמן חיפוש.</p>
+
+    <h3>Granted AI - הזול והחדשני</h3>
+    <p>27,000+ משתמשים. $29-89/חודש. הפיצ'ר הייחודי: <strong>סימולציית ועדת שיפוט</strong> עם 6 סוקרי AI עצמאיים.</p>
+    <div class="info-box">
+        <strong>מה ללמוד מהם:</strong> (1) סימולציית ועדה = פיצ'ר שעמותות ישראליות יאהבו. (2) guarantee = מבדל חזק. (3) מחיר נמוך עובד.
+    </div>
+</section>
+
+<!-- 14. הגנתיות -->
+<section id="defensibility">
+    <h2>14. הגנתיות (Defensibility)</h2>
+
+    <div class="danger-box">
+        <strong>שאלת המפתח:</strong> "מה מונע מ-Atlas להוסיף AI כתיבה?"<br>
+        <strong>תשובה כנה: לא הרבה.</strong> Atlas יכול להוסיף AI writing תוך חודשים.
+    </div>
+
+    <table>
+        <tr><th>יתרון הגנתי</th><th>חוזק</th><th>הסבר</th></tr>
+        <tr><td>מחיר</td><td><span class="badge badge-low">חזק</span></td><td>99-499 vs. 1,100-1,520. גם עם AI הם ישארו יקרים</td></tr>
+        <tr><td>נאווה כערוץ הפצה</td><td><span class="badge badge-low">חזק</span></td><td>"ערך לדרך" + קרן ברלוביץ' = לא ניתן לשכפול</td></tr>
+        <tr><td>Domain Knowledge</td><td><span class="badge badge-medium">בינוני</span></td><td>ידע על קרנות ספציפיות. אבל Atlas יכול לבנות</td></tr>
+        <tr><td>נתוני שימוש</td><td><span class="badge badge-critical">חלש</span></td><td>צריך scale</td></tr>
+        <tr><td>First mover</td><td><span class="badge badge-critical">חלש</span></td><td>חלון 6-12 חודשים. צריך לרוץ</td></tr>
+    </table>
+
+    <div class="highlight-box">
+        <strong>מסקנה:</strong> ההגנתיות בשלב MVP חלשה. אנחנו במרוץ. עדיפות: (1) מאגר קרנות, (2) 100 לקוחות ראשונים, (3) track record.
+    </div>
+</section>
+
+<!-- 15. סיכום -->
+<section id="conclusion">
+    <h2>15. סיכום</h2>
+
+    <table>
+        <tr><th>שאלה</th><th>תשובה</th></tr>
+        <tr><td>כמה עמותות בישראל?</td><td>~38,500 רשומות, ~20,000 פעילות</td></tr>
+        <tr><td>כמה פוטנציאליים?</td><td>7,000-10,000 עמותות בלי יועץ</td></tr>
+        <tr><td>כמה עולה API למשתמש?</td><td>5-15 שקל/חודש</td></tr>
+        <tr><td>כמה צריך לרווחיות?</td><td>~130 משתמשים (שמרני)</td></tr>
+        <tr><td>כמה לוקחים המתחרים?</td><td>$29-299/חודש בארה"ב. Atlas 1,100-1,520 שקל</td></tr>
+        <tr><td>למה אנחנו?</td><td>עברית + קרנות ישראליות + מחיר נגיש + רשת</td></tr>
+        <tr><td>הסיכון הגדול?</td><td>Atlas מוסיף AI. מיטיגציה: מחיר + מהירות + רשת</td></tr>
+    </table>
+</section>
+
+</div>
+
+<div class="footer">
+    <p>"גיוס" | תוכנית עסקית v2.0 | אפריל 2026</p>
+    <p>נכתב עם נתונים אמיתיים. מה שלא ידוע - מסומן כהנחה.</p>
+</div>
+
+</body>
+</html>
